@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3rd of Aug Floral</title>
+<link rel="icon" type="image/png" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lexend+Exa:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -183,6 +185,10 @@ label.f input,label.f select{font:inherit;font-size:16px;padding:10px 12px;borde
 .msgsheet .ic{display:flex;gap:12px}.msgsheet .ic a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;background:var(--lilac);color:var(--navy);border-radius:14px;padding:14px 6px;font-size:14px;font-weight:600}.msgsheet .ic svg{width:44px;height:44px}.msgsheet button{display:block;width:100%;text-align:center;background:var(--lilac);color:var(--navy);border:0;border-radius:999px;padding:14px;font:inherit;font-size:15px;font-weight:600}
 .msgsheet .ord{background:var(--navy);color:var(--cream)}
 @media(max-width:760px){.plate .tag{display:none}.plate .num{letter-spacing:.12em;font-size:9px;padding:3px 8px;left:8px;top:8px}.meta{flex-direction:column!important;align-items:flex-start;gap:2px!important;font-size:12.5px}.meta b{text-align:left!important;max-width:none!important;font-size:15px;color:var(--ink)}.cartbtn{padding:8px 12px;font-size:10px;letter-spacing:.2em;margin-right:8px}.cartbtn svg{margin-right:4px}.grid{gap:14px 10px}.card h3{font-size:20px}.msgfab>button{padding:14px 20px;font-size:15px}.msgsheet{bottom:62px}}
+.msgfab{display:flex!important;flex-direction:column;gap:10px}
+.msgfab a{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;box-shadow:0 2px 8px rgba(17,34,80,.3)}
+.msgfab a svg{width:26px;height:26px}
+.msgfab a:nth-child(2){background:var(--lilac);color:var(--navy)}
 </style>
 
 <img class="sitelogo" src="logo.png" alt="3rd of Aug Floral, Lasting Floral Studio">
@@ -433,7 +439,7 @@ fbtn.onclick=()=>{fpanel.hidden=!fpanel.hidden;fbtn.setAttribute("aria-expanded"
 sortSel.onchange=render;
 fclear.onclick=()=>{[F.t,F.c,F.z,F.o].forEach(x=>x.clear());document.querySelectorAll("#fpanel .chip").forEach(c=>c.setAttribute("aria-pressed","false"));render()};
 const toastEl=document.createElement("div");toastEl.className="toast";toastEl.hidden=true;document.body.appendChild(toastEl);let tt;
-const toast=m=>{toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,1900)};
+const toast=m=>{toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2200)};
 grid.onclick=e=>{const q=e.target.closest(".qadd");if(q){openBq(+q.dataset.i);return}const c=e.target.closest(".card");if(c)openBq(+c.dataset.i)};
 grid.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.classList.contains("card")){e.preventDefault();openBq(+e.target.dataset.i)}};
 const show=(h,kind)=>{ov.className=kind=="prod"?"ov center":"ov";panel.className=kind=="prod"?"panel big":"panel";panel.innerHTML=h;ov.hidden=false;document.body.style.overflow="hidden";panel.scrollTop=0;panel.querySelector(".x")?.focus()};
@@ -448,7 +454,7 @@ function openBq(i){
   <span class="caps" style="color:var(--soft);font-size:10px">No. ${String(i+1).padStart(2,"0")} · ${esc(b.t)} · Size ${b.z}</span>
   <h3 class="serif">${esc(b.n)}</h3>
   <div class="total">${ptxt(b)}</div>
-  <div class="addwarn"><span class="ic">!</span><span><b>Add-ons are not included.</b> The graduation hat, silk bow, card or ribbon you see in the photos are extras. Add them below if you want them.</span></div>
+  <div class="addwarn"><span class="ic">!</span><span>Add them below if you want them.</span></div>
   <p style="margin:0;color:var(--soft)">For ${b.o.map(esc).join(", ").toLowerCase()}. Silk flowers, made to order.${b.note?` ${esc(b.note)}`:""}${mn>1?` Minimum order of ${mn}.`:""}</p>
     ${mn>1?`<label class="f">Quantity (minimum ${mn})<input type="number" id="qty" min="${mn}" value="${mn}" inputmode="numeric"></label>`:""}
   <div><span class="caps" style="font-size:10px;color:var(--soft)">Add-ons${mn>1?" (price is per mini)":""}</span>
@@ -460,7 +466,7 @@ function openBq(i){
   g.onscroll=()=>{gc.textContent=`Photo ${Math.round(g.scrollLeft/g.clientWidth)+1} of ${b.ph.length}`};
   g.tabIndex=0;g.onkeydown=e=>{if(e.key=="ArrowLeft")step(-1);if(e.key=="ArrowRight")step(1)};
   panel.querySelector(".x").onclick=hide;
-  add.onclick=()=>{const q=mn>1?Math.max(mn,parseInt(qty.value)||mn):1;cart.push({i,q,a:[...panel.querySelectorAll(".addon input:checked")].map(x=>+x.value)});save();openCart()};
+  add.onclick=()=>{const q=mn>1?Math.max(mn,parseInt(qty.value)||mn):1;cart.push({i,q,a:[...panel.querySelectorAll(".addon input:checked")].map(x=>+x.value)});save();hide();toast("Added to cart")};
 }
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function openCart(){
@@ -475,7 +481,7 @@ function openCart(){
   <label class="f">Pickup or delivery<select id="hw"><option>Pickup in the CBD</option><option>Delivery by DiDi (fee confirmed in chat)</option></select></label>
   <div class="warn" id="dw" hidden>That's less than 3 days away. We'll try, but we can't promise it.</div>
   <div class="warn">Silk flowers, not fresh. Your order isn't confirmed until we reply on Instagram and you've paid in full.</div>
-  <span class="caps" style="font-size:10px;color:var(--soft)">Your summary to send us</span>
+  <span style="font-size:14px;font-weight:600;color:var(--ink)">Tap a button below. Your order is copied. Then paste it to us in the chat:</span>
   <div class="summary" id="sum"></div>
   <button class="primary" id="cp" style="display:flex;align-items:center;justify-content:center;gap:10px"><span style="width:22px;height:22px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></span>Send order on Instagram</button>
   <button class="ghost" id="cpfb" style="display:flex;align-items:center;justify-content:center;gap:10px"><span style="width:22px;height:22px;display:inline-flex"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></span>Send order on Facebook</button>
@@ -488,7 +494,7 @@ function openCart(){
     sum.textContent=`Hi 3rd of Aug! I'd like to order:\n`+lines.map(l=>`• ${l.b.n} (size ${l.b.z})${l.q>1?" x"+l.q:""} ${money(l.b.p)}${l.q>1?" each":""}`+l.ad.map(a=>`\n   + ${a[0]} ${money(a[1])}${l.q>1?" each":""}`).join("")).join("\n")+`\nTotal: ${money(total)}\nPickup date: ${dt.value||"not chosen"}\n${hw.value}\nName: ${nm.value||"-"}`};
   [nm,dt,hw].forEach(x=>x.oninput=upd);upd();
   const sendTo=async(url)=>{let ok=true;try{await navigator.clipboard.writeText(sum.textContent)}catch(e){ok=false}
-    cpmsg.textContent=ok?"Order copied. Paste it into the chat and send.":"Couldn't copy automatically. Select the summary above, copy it, then paste it in the chat.";window.open(url,"_blank")};
+    cpmsg.textContent=ok?"Order copied! Now paste it into the chat with us and press send.":"Couldn't copy automatically. Select the summary above, copy it, then paste it in the chat.";window.open(url,"_blank")};
   cp.onclick=()=>sendTo("https://ig.me/m/3rdofaug_floral");cpfb.onclick=()=>sendTo("https://m.me/61596235061456");
 }
 document.getElementById("openCart").onclick=openCart;
@@ -510,12 +516,4 @@ const go=d=>{cur=(cur+d+FB.length)%FB.length;show()};
 fb.onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;lb=document.createElement("div");lb.className="lb";lb.innerHTML='<img alt=""><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&lsaquo;</button><button class="nx" aria-label="Next">&rsaquo;</button>';lb.onclick=ev=>{if(ev.target.closest(".x")||ev.target===lb)close();else if(ev.target.closest(".pv"))go(-1);else if(ev.target.closest(".nx"))go(1)};document.body.appendChild(lb);show()};
 document.addEventListener("keydown",e=>{if(!lb)return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")go(-1);if(e.key=="ArrowRight")go(1)});}
 </script>
-<div class="msgfab" id="msgfab"><div class="msgsheet" id="msgsheet"><p>Questions or ready to order? Message us.</p><div class="ic"><a href="https://ig.me/m/3rdofaug_floral" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://m.me/61596235061456" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>Facebook</a></div><button class="ord" id="msgord" hidden>Send my order</button></div><button id="msgbtn" aria-expanded="false">Message us</button></div>
-<script>
-(function(){const f=document.getElementById("msgfab");const b=document.getElementById("msgbtn");
-b.onclick=()=>{const o=f.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Close":"Message us";let n=0;try{n=JSON.parse(localStorage.getItem("3oa-cart2")||"[]").length}catch(e){}document.getElementById("msgord").hidden=!n};
-document.addEventListener("click",e=>{if(f.classList.contains("open")&&!f.contains(e.target)){f.classList.remove("open");b.textContent="Message us"}});
-document.getElementById("msgord").onclick=()=>{f.classList.remove("open");b.textContent="Message us";document.getElementById("openCart").click()};
-setTimeout(()=>{try{if(!sessionStorage.getItem("3oa-msg")){sessionStorage.setItem("3oa-msg","1");b.click()}}catch(e){}},6000);
-})();
-</script>
+<div class="msgfab"><a href="https://ig.me/m/3rdofaug_floral" target="_blank" rel="noopener" aria-label="Message us on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://m.me/61596235061456" target="_blank" rel="noopener" aria-label="Message us on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a></div>
