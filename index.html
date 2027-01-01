@@ -236,7 +236,7 @@ label.f input,label.f select{font:inherit;font-size:16px;padding:10px 12px;borde
     <div class="toolbar">
       <span class="count" id="count"></span>
       <button class="tbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filter<span id="fn"></span></button>
-      <label class="tsort"><span class="caps">Sort</span><select id="sortSel"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label>
+      <label class="tsort"><span class="caps">Sort</span><select id="sortSel"><option value="feat">Featured</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label>
     </div>
   </div>
   <div class="filters" id="fpanel" hidden>
@@ -440,10 +440,10 @@ sizes.style.gridTemplateColumns=`repeat(${SIZES.length},minmax(0,1fr))`;
 sizes.innerHTML=SIZES.map((z,i)=>`<div class="sz"><i style="width:${22+i*12}px;height:${30+i*15}px"></i><b>${z[0]}</b>${rng(z)}</div>`).join("");
 function render(){
   const list=P.map((b,i)=>[b,i]).filter(([b])=>(!F.t.size||F.t.has(b.t))&&(!F.c.size||b.c.some(x=>F.c.has(x)))&&(!F.z.size||F.z.has(b.z))&&(!F.o.size||b.o.some(o=>F.o.has(o))));
-  const sv=sortSel.value;list.sort((x,y)=>sv=="lo"?x[0].p-y[0].p:sv=="hi"?y[0].p-x[0].p:sv=="old"?x[1]-y[1]:y[1]-x[1]);
+  const sv=sortSel.value;list.sort((x,y)=>sv=="feat"?((x[0].o.includes(A)?0:1)-(y[0].o.includes(A)?0:1))||(y[1]-x[1]):sv=="lo"?x[0].p-y[0].p:sv=="hi"?y[0].p-x[0].p:sv=="old"?x[1]-y[1]:y[1]-x[1]);
   const nf=F.t.size+F.c.size+F.z.size+F.o.size;fn.textContent=nf?" ("+nf+")":"";
   count.textContent=list.length+(list.length==1?" item":" items");
-  grid.innerHTML=list.length?list.map(([b,i])=>`<div class="card" data-i="${i}" role="button" tabindex="0"><div class="plate"><img src="${timg(b.ph[0])}" alt="${esc(b.n)}" loading="lazy" decoding="async"${b.f?` style="object-position:${b.f[0]}% ${b.f[1]}%;transform:scale(${b.f[2]});transform-origin:${b.f[0]}% ${b.f[1]}%"`:""}><span class="num caps">No. ${String(i+1).padStart(2,"0")}</span><span class="tag">Made to order</span><button class="qadd" data-i="${i}" aria-label="Add ${esc(b.n)} to cart"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></button></div><h3 class="serif">${esc(b.n)}</h3><div class="meta"><span>${esc(b.t)} · ${b.c.filter(x=>x!="Mixed"||b.c.length==1).map(esc).join(", ")} · Size ${b.z}</span><b>${ptxt(b)}</b></div></div>`).join(""):`<p class="empty">Nothing matches those filters. Try removing one, or message us for something custom.</p>`;
+  grid.innerHTML=list.length?list.map(([b,i])=>`<div class="card" data-i="${i}" role="button" tabindex="0"><div class="plate"><img src="${timg(b.ph[0])}" alt="${esc(b.n)}" loading="lazy" decoding="async"${b.f?` style="object-position:${b.f[0]}% ${b.f[1]}%;transform:scale(${b.f[2]});transform-origin:${b.f[0]}% ${b.f[1]}%"`:""}><span class="tag">Made to order</span><button class="qadd" data-i="${i}" aria-label="Add ${esc(b.n)} to cart"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></button></div><h3 class="serif">${esc(b.n)}</h3><div class="meta"><span>${esc(b.t)} · ${b.c.filter(x=>x!="Mixed"||b.c.length==1).map(esc).join(", ")} · Size ${b.z}</span><b>${ptxt(b)}</b></div></div>`).join(""):`<p class="empty">Nothing matches those filters. Try removing one, or message us for something custom.</p>`;
   setTimeout(()=>{try{reveal(grid)}catch(e){}});
 }
 fbtn.onclick=()=>{fpanel.hidden=!fpanel.hidden;fbtn.setAttribute("aria-expanded",!fpanel.hidden)};
@@ -462,7 +462,7 @@ function openBq(i){
   show(`<button class="x" aria-label="Close">×</button><div class="pgrid"><div class="pleft">
   <div class="gal" id="gal">${b.ph.map(n=>`<div class="plate"><img src="${timg(n)}" data-full="${pimg(n)}" alt="${esc(b.n)}" decoding="async"></div>`).join("")}</div>
   <div class="galnav"><button id="gp">Previous</button><span id="gc">Photo 1 of ${b.ph.length}</span><button id="gn">Next</button></div></div><div class="pright">
-  <span class="caps" style="color:var(--soft);font-size:10px">No. ${String(i+1).padStart(2,"0")} · ${esc(b.t)} · Size ${b.z}</span>
+  <span class="caps" style="color:var(--soft);font-size:10px">${esc(b.t)} · Size ${b.z}</span>
   <h3 class="serif">${esc(b.n)}</h3>
   <div class="total">${ptxt(b)}</div>
   <div class="addwarn"><span class="ic">!</span><span>Add them below if you want them.</span></div>
